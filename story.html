@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - LongTail Luxury</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F8F6F0;
+            --deep-cocoa: #3C2415;
+            --champagne-gold: #D4AF37;
+            --muted-terracotta: #C4A484;
+            --soft-ivory: #FEFCF7;
+            --charcoal-gray: #2C2C2C;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #F2EFE6 100%);
+            color: var(--deep-cocoa);
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+            background: var(--soft-ivory);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--deep-cocoa);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .header p {
+            color: var(--charcoal-gray);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Brand Philosophy */
+        .philosophy {
+            padding: 4rem 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .philosophy h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: var(--deep-cocoa);
+            margin-bottom: 2rem;
+        }
+
+        .philosophy p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--charcoal-gray);
+            margin-bottom: 2rem;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            padding: 4rem 1rem;
+            background: var(--soft-ivory);
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--champagne-gold), var(--muted-terracotta));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--champagne-gold);
+            border: 4px solid var(--soft-ivory);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.active .timeline-dot {
+            width: 30px;
+            height: 30px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .timeline-content {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(60, 36, 21, 0.1);
+            width: calc(50% - 2rem);
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-item.active .timeline-content {
+            opacity: 1;
+            box-shadow: 0 20px 40px rgba(60, 36, 21, 0.15);
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--champagne-gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep-cocoa);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            color: var(--charcoal-gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Vintage Posters */
+        .vintage-posters {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .posters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .poster-card {
+            background: var(--soft-ivory);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(60, 36, 21, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .poster-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(60, 36, 21, 0.15);
+        }
+
+        .poster-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .poster-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .poster-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-cocoa);
+            margin-bottom: 1rem;
+        }
+
+        .poster-content p {
+            color: var(--charcoal-gray);
+            line-height: 1.6;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 4rem 1rem;
+            background: var(--cream);
+        }
+
+        .values-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: var(--soft-ivory);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(60, 36, 21, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(60, 36, 21, 0.12);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--champagne-gold);
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep-cocoa);
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: var(--charcoal-gray);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            z-index: 1000;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--deep-cocoa);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--champagne-gold);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--champagne-gold);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--champagne-gold);
+            border-radius: 50%;
+            background: var(--cream);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--champagne-gold);
+            color: var(--cream);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .timeline-content {
+                width: calc(100% - 3rem);
+                margin-left: 3rem !important;
+            }
+            
+            .timeline-line {
+                left: 1.5rem;
+            }
+            
+            .timeline-dot {
+                left: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--champagne-gold);
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--champagne-gold); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>Our Story</h1>
+        <p>Inspired by the heritage and elegance of dachshunds — blending function with refined style</p>
+    </header>
+
+    <!-- Brand Philosophy -->
+    <section class="philosophy">
+        <h2>The LongTail Philosophy</h2>
+        <p>LongTail was born from a simple observation: dachshunds possess an innate elegance that deserves to be celebrated through meticulously crafted accessories. Our brand represents the perfect fusion of function and refined style, honoring the timeless sophistication of this remarkable breed.</p>
+        <p>Every piece we create embodies the grace, intelligence, and distinctive character that defines both the dachshund and their discerning owners. We believe that true luxury lies not in ostentation, but in the quiet confidence that comes from exceptional quality and thoughtful design.</p>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item active" data-year="2018">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2018</div>
+                    <div class="timeline-title">The Inspiration</div>
+                    <div class="timeline-description">
+                        While observing a dachshund's natural grace during a Parisian café afternoon, our founder recognized the need for accessories that matched the breed's inherent elegance. This moment sparked the vision for LongTail.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item" data-year="2019">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2019</div>
+                    <div class="timeline-title">Artisan Partnerships</div>
+                    <div class="timeline-description">
+                        We established partnerships with master craftspeople in Italy and France, ensuring that every piece would be created with the same attention to detail found in haute couture fashion houses.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item" data-year="2020">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-title">First Collection</div>
+                    <div class="timeline-description">
+                        Our debut collection launched with three essential categories: Cozy Beds, Daily Walks, and Gourmet Treats. Each piece reflected our commitment to timeless design over fleeting trends.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item" data-year="2022">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-title">Sustainable Luxury</div>
+                    <div class="timeline-description">
+                        We introduced our sustainability initiative, ensuring that luxury and environmental responsibility could coexist through careful material sourcing and artisanal production methods.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item" data-year="2024">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-title">Global Recognition</div>
+                    <div class="timeline-description">
+                        LongTail gained international recognition among discerning pet owners and design enthusiasts, establishing our position as the definitive luxury brand for dachshund accessories.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vintage Posters -->
+    <section class="vintage-posters">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3rem); color: var(--deep-cocoa); text-align: center; margin-bottom: 1rem;">Heritage Reimagined</h2>
+        <p style="text-align: center; color: var(--charcoal-gray); font-size: 1.1rem; margin-bottom: 2rem;">Our design philosophy draws inspiration from vintage fashion posters, reinterpreting classical elegance for the modern dachshund</p>
+        
+        <div class="posters-grid">
+            <div class="poster-card fade-in">
+                <img src="resources/vintage-poster1.jpg" alt="Art Deco Dachshund" class="poster-image">
+                <div class="poster-content">
+                    <h3>Art Deco Elegance</h3>
+                    <p>Inspired by the golden age of fashion illustration, this piece captures the geometric sophistication and refined glamour of 1920s design, celebrating the dachshund as a true fashion icon.</p>
+                </div>
+            </div>
+            
+            <div class="poster-card fade-in">
+                <img src="resources/vintage-poster2.jpg" alt="Art Nouveau Dachshund" class="poster-image">
+                <div class="poster-content">
+                    <h3>Art Nouveau Grace</h3>
+                    <p>Drawing from the organic forms and decorative beauty of Art Nouveau, this interpretation emphasizes the natural elegance and flowing lines that define both the breed and our design philosophy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="values-container">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3rem); color: var(--deep-cocoa); margin-bottom: 1rem;">Our Values</h2>
+            <p style="color: var(--charcoal-gray); font-size: 1.1rem; margin-bottom: 2rem;">The principles that guide every decision, from design to delivery</p>
+            
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <div class="value-icon">✨</div>
+                    <h3>Timeless Elegance</h3>
+                    <p>We create pieces that transcend trends, focusing on classic design principles that remain relevant across generations. Our accessories age gracefully, developing character and patina over time.</p>
+                </div>
+                
+                <div class="value-card fade-in">
+                    <div class="value-icon">🎨</div>
+                    <h3>Artisanal Quality</h3>
+                    <p>Every piece is crafted by skilled artisans who share our commitment to excellence. We believe in the human touch, where slight variations become marks of authenticity rather than imperfections.</p>
+                </div>
+                
+                <div class="value-card fade-in">
+                    <div class="value-icon">🌱</div>
+                    <h3>Sustainable Luxury</h3>
+                    <p>True luxury considers its impact on the world. We source materials responsibly, support traditional crafts, and create products built to last, reducing the cycle of consumption and waste.</p>
+                </div>
+                
+                <div class="value-card fade-in">
+                    <div class="value-icon">👑</div>
+                    <h3>Dachshund Dignity</h3>
+                    <p>We honor the unique character and physical characteristics of dachshunds, creating accessories that enhance rather than constrain their natural grace and playful spirit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="products.html" class="nav-item">Products</a>
+            <a href="index.html" class="nav-logo">LT</a>
+            <a href="story.html" class="nav-item active">Story</a>
+            <a href="lifestyle.html" class="nav-item">
+                Lifestyle
+                <span class="cart-badge" id="cart-count" style="display: none;">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Timeline interaction
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    timelineItems.forEach(ti => ti.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Smooth scroll to item
+                    this.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                });
+            });
+
+            // Intersection Observer for timeline animations
+            const observerOptions = {
+                threshold: 0.3,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target.querySelector('.timeline-content'),
+                            opacity: [0.7, 1],
+                            translateY: [20, 0],
+                            duration: 600,
+                            easing: 'easeOutQuad'
+                        });
+                        
+                        anime({
+                            targets: entry.target.querySelector('.timeline-dot'),
+                            scale: [1, 1.2, 1],
+                            duration: 800,
+                            easing: 'easeOutElastic(1, .8)'
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+
+            // Fade in animations for other elements
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease';
+                fadeObserver.observe(el);
+            });
+
+            // Cart badge functionality (shared across pages)
+            const cartCount = localStorage.getItem('cartCount') || 0;
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCount > 0) {
+                cartCountElement.textContent = cartCount;
+                cartCountElement.style.display = 'flex';
+            }
+
+            // Typewriter effect for header (if needed)
+            const headerTitle = document.querySelector('.header h1');
+            if (headerTitle) {
+                const originalText = headerTitle.textContent;
+                headerTitle.textContent = '';
+                
+                setTimeout(() => {
+                    new Typed('.header h1', {
+                        strings: [originalText],
+                        typeSpeed: 50,
+                        showCursor: false,
+                        onComplete: function() {
+                            // Add elegant fade-in to subtitle
+                            anime({
+                                targets: '.header p',
+                                opacity: [0, 1],
+                                translateY: [20, 0],
+                                duration: 800,
+                                delay: 300,
+                                easing: 'easeOutQuad'
+                            });
+                        }
+                    });
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

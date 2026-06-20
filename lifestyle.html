@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifestyle - LongTail Luxury</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F8F6F0;
+            --deep-cocoa: #3C2415;
+            --champagne-gold: #D4AF37;
+            --muted-terracotta: #C4A484;
+            --soft-ivory: #FEFCF7;
+            --charcoal-gray: #2C2C2C;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #F2EFE6 100%);
+            color: var(--deep-cocoa);
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+            background: var(--soft-ivory);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--deep-cocoa);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .header p {
+            color: var(--charcoal-gray);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Moodboard Carousel */
+        .moodboard-section {
+            padding: 4rem 1rem;
+            background: var(--cream);
+        }
+
+        .moodboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .moodboard-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: var(--deep-cocoa);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .moodboard-subtitle {
+            color: var(--charcoal-gray);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Custom Splide Styling */
+        .splide__track {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .splide__slide {
+            position: relative;
+        }
+
+        .moodboard-slide {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .moodboard-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .moodboard-slide:hover .moodboard-image {
+            transform: scale(1.05);
+        }
+
+        .moodboard-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(60, 36, 21, 0.8));
+            color: var(--soft-ivory);
+            padding: 3rem 2rem 2rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .moodboard-slide:hover .moodboard-overlay {
+            transform: translateY(0);
+        }
+
+        .moodboard-caption {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .moodboard-description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        /* Splide Navigation Customization */
+        .splide__arrow {
+            background: var(--champagne-gold);
+            opacity: 0.8;
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .splide__arrow:hover {
+            opacity: 1;
+        }
+
+        .splide__arrow svg {
+            fill: var(--soft-ivory);
+        }
+
+        .splide__pagination__page {
+            background: var(--champagne-gold);
+            opacity: 0.3;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .splide__pagination__page.is-active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* Lifestyle Categories */
+        .lifestyle-categories {
+            padding: 4rem 1rem;
+            background: var(--soft-ivory);
+        }
+
+        .categories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .categories-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: var(--deep-cocoa);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: var(--cream);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(60, 36, 21, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(60, 36, 21, 0.15);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .category-content {
+            padding: 2rem;
+        }
+
+        .category-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-cocoa);
+            margin-bottom: 1rem;
+        }
+
+        .category-description {
+            color: var(--charcoal-gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid var(--champagne-gold);
+            color: var(--deep-cocoa);
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-explore:hover {
+            background: var(--champagne-gold);
+            color: var(--soft-ivory);
+            transform: translateY(-2px);
+        }
+
+        /* Community Section */
+        .community-section {
+            padding: 4rem 1rem;
+            background: var(--cream);
+        }
+
+        .community-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .community-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: var(--deep-cocoa);
+            margin-bottom: 1.5rem;
+        }
+
+        .community-description {
+            color: var(--charcoal-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+            border: 2px solid var(--champagne-gold);
+            border-radius: 8px;
+            background: var(--soft-ivory);
+            color: var(--deep-cocoa);
+            font-size: 1rem;
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--charcoal-gray);
+            opacity: 0.7;
+        }
+
+        .btn-subscribe {
+            background: var(--champagne-gold);
+            color: var(--soft-ivory);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-subscribe:hover {
+            background: #B8941F;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            z-index: 1000;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--deep-cocoa);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--champagne-gold);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--champagne-gold);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--champagne-gold);
+            border-radius: 50%;
+            background: var(--cream);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--champagne-gold);
+            color: var(--cream);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .moodboard-slide {
+                height: 400px;
+            }
+            
+            .moodboard-overlay {
+                transform: translateY(0);
+                padding: 2rem 1.5rem 1.5rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .newsletter-input {
+                width: 100%;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--champagne-gold);
+            color: var(--soft-ivory);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            z-index: 10000;
+            font-weight: 500;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .success-message.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>The LongTail Lifestyle</h1>
+        <p>A brand as unique and enduring as the dachshunds we love</p>
+    </header>
+
+    <!-- Moodboard Carousel -->
+    <section class="moodboard-section">
+        <div class="moodboard-container">
+            <h2 class="moodboard-title">Editorial Inspiration</h2>
+            <p class="moodboard-subtitle">Discover the sophisticated world of LongTail through our curated lifestyle imagery, where dachshunds embody luxury living at its finest</p>
+            
+            <div class="splide" id="moodboard-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="moodboard-slide">
+                                <img src="resources/lifestyle-1.jpg" alt="Parisian Café Elegance" class="moodboard-image">
+                                <div class="moodboard-overlay">
+                                    <h3 class="moodboard-caption">Parisian Café Elegance</h3>
+                                    <p class="moodboard-description">A sophisticated dachshund enjoys the Parisian café culture, embodying the effortless elegance that defines the LongTail lifestyle.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="moodboard-slide">
+                                <img src="resources/lifestyle-2.jpg" alt="Modern Luxury Living" class="moodboard-image">
+                                <div class="moodboard-overlay">
+                                    <h3 class="moodboard-caption">Modern Luxury Living</h3>
+                                    <p class="moodboard-description">Contemporary design meets canine comfort in this curated space where every element speaks to refined taste and sophisticated living.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="moodboard-slide">
+                                <img src="resources/lifestyle-3.jpg" alt="Cashmere Sophistication" class="moodboard-image">
+                                <div class="moodboard-overlay">
+                                    <h3 class="moodboard-caption">Cashmere Sophistication</h3>
+                                    <p class="moodboard-description">Luxury fabrics and impeccable styling create an atmosphere of understated elegance, perfect for the discerning dachshund.</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifestyle Categories -->
+    <section class="lifestyle-categories">
+        <div class="categories-container">
+            <h2 class="categories-title">Lifestyle Collections</h2>
+            
+            <div class="categories-grid">
+                <div class="category-card fade-in">
+                    <img src="resources/lifestyle-1.jpg" alt="Urban Elegance" class="category-image">
+                    <div class="category-content">
+                        <h3 class="category-name">Urban Elegance</h3>
+                        <p class="category-description">Sophisticated city living with our dachshund companions. From morning café visits to evening gallery openings, discover how urban sophistication meets canine grace.</p>
+                        <a href="products.html" class="btn-explore">Explore Collection</a>
+                    </div>
+                </div>
+                
+                <div class="category-card fade-in">
+                    <img src="resources/lifestyle-2.jpg" alt="Modern Luxury" class="category-image">
+                    <div class="category-content">
+                        <h3 class="category-name">Modern Luxury</h3>
+                        <p class="category-description">Contemporary design and premium materials create the perfect environment for discerning dachshunds and their style-conscious owners.</p>
+                        <a href="products.html" class="btn-explore">Explore Collection</a>
+                    </div>
+                </div>
+                
+                <div class="category-card fade-in">
+                    <img src="resources/lifestyle-3.jpg" alt="Country Retreat" class="category-image">
+                    <div class="category-content">
+                        <h3 class="category-name">Country Retreat</h3>
+                        <p class="category-description">Weekend escapes and countryside adventures call for rugged elegance. Discover our collection for the sophisticated outdoor enthusiast.</p>
+                        <a href="products.html" class="btn-explore">Explore Collection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="community-container">
+            <h2 class="community-title">Join the LongTail Society</h2>
+            <p class="community-description">
+                Become part of an exclusive community of discerning dachshund owners who appreciate the finer things in life. Receive curated content, early access to new collections, and invitations to private events.
+            </p>
+            
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="btn-subscribe">Join Society</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="products.html" class="nav-item">Products</a>
+            <a href="index.html" class="nav-logo">LT</a>
+            <a href="story.html" class="nav-item">Story</a>
+            <a href="lifestyle.html" class="nav-item active">
+                Lifestyle
+                <span class="cart-badge" id="cart-count" style="display: none;">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Splide carousel
+            const splide = new Splide('#moodboard-carousel', {
+                type: 'loop',
+                perPage: 1,
+                perMove: 1,
+                gap: '2rem',
+                autoplay: true,
+                interval: 5000,
+                pauseOnHover: true,
+                pauseOnFocus: true,
+                arrows: true,
+                pagination: true,
+                breakpoints: {
+                    768: {
+                        gap: '1rem',
+                    }
+                }
+            });
+
+            splide.mount();
+
+            // Newsletter form handling
+            const newsletterForm = document.getElementById('newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = this.querySelector('.newsletter-input').value;
+                
+                // Simulate form submission
+                const submitButton = this.querySelector('.btn-subscribe');
+                const originalText = submitButton.textContent;
+                
+                submitButton.textContent = 'Joining...';
+                submitButton.disabled = true;
+                
+                setTimeout(() => {
+                    showSuccessMessage('Welcome to the LongTail Society!');
+                    this.reset();
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                }, 1500);
+            });
+
+            // Fade in animations on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease';
+                observer.observe(el);
+            });
+
+            // Cart badge functionality (shared across pages)
+            const cartCount = localStorage.getItem('cartCount') || 0;
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCount > 0) {
+                cartCountElement.textContent = cartCount;
+                cartCountElement.style.display = 'flex';
+            }
+
+            // Enhanced carousel interactions
+            splide.on('moved', function() {
+                // Add subtle animation to current slide
+                const currentSlide = document.querySelector('.splide__slide.is-active');
+                if (currentSlide) {
+                    anime({
+                        targets: currentSlide.querySelector('.moodboard-image'),
+                        scale: [1, 1.02, 1],
+                        duration: 1000,
+                        easing: 'easeOutQuad'
+                    });
+                }
+            });
+
+            // Category card hover effects
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this.querySelector('.category-image'),
+                        scale: 1.05,
+                        duration: 300,
+                        easing: 'easeOutQuad'
+                    });
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this.querySelector('.category-image'),
+                        scale: 1,
+                        duration: 300,
+                        easing: 'easeOutQuad'
+                    });
+                });
+            });
+
+            function showSuccessMessage(message) {
+                const successDiv = document.createElement('div');
+                successDiv.className = 'success-message';
+                successDiv.textContent = message;
+                document.body.appendChild(successDiv);
+                
+                setTimeout(() => {
+                    successDiv.classList.add('show');
+                }, 100);
+                
+                setTimeout(() => {
+                    successDiv.classList.remove('show');
+                    setTimeout(() => {
+                        document.body.removeChild(successDiv);
+                    }, 300);
+                }, 3000);
+            }
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
